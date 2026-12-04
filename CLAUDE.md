@@ -42,7 +42,7 @@ Database: schema `local`, prefix `wp_`, user `root`/`root`. MySQL 8.4 listens on
 ### Child theme (`themes/mustard-seed`)
 - `theme.json` overrides the parent palette **using the parent's slugs** (`base`, `contrast`, `accent-1`…`accent-6`) so parent patterns/styles pick up the brand colours (mustard `accent-1`, leaf green `accent-3`, etc.). Fonts (Literata headings, Manrope body) reference `file:./assets/fonts/...`, which resolve to the parent theme's font files.
 - `style.css` is enqueued explicitly in `functions.php` (block themes don't load it automatically) and also added as editor style. Custom styling uses `ms-*` classes set via block `className`, not inline block styles.
-- `templates/front-page.html`: the home page (hero, mission, seven section cards, latest-posts query, support box, closing message). `parts/header.html` / `parts/footer.html` replace the parent's. Other templates (single, archive, page) come from the parent.
+- `templates/front-page.html`: the home page (hero, mission, seven section cards, latest-posts query, support box, closing message). `templates/single.html` puts the replies box (`ms-replies`, comment form `#respond`) directly after the post content, before post navigation, with a "Leave a reply" jump link in the byline. `parts/header.html` / `parts/footer.html` replace the parent's. Other templates (archive, home, page) come from the parent; archive/blog lists show full post content, so the comment form only appears on the single post page.
 - Template files are the defaults: if someone edits them in **Appearance → Editor**, WordPress saves a `wp_template`/`wp_template_part` post in the DB that **overrides the file**. Check `wp post list --post_type=wp_template,wp_template_part` before assuming a file change will show.
 
 ### Community plugin (`plugins/mustard-seed-community`)
@@ -50,7 +50,7 @@ Single file, class `Mustard_Seed_Community`. Front-end membership with editorial
 - Shortcodes `[ms_login]`, `[ms_register]`, `[ms_submit_post]` render forms on the pages with slugs `log-in`, `join`, `write-a-post` (constants `PAGE_*`). `[ms_account_links]` is placed in `parts/header.html` via a shortcode block.
 - Forms POST to their own page and are processed on `template_redirect` (field `ms_action`), then redirect back with `?ms_error=` / `?ms_done=` keys mapped in `messages()`. Nonces are named `ms_nonce`; the Join form has a honeypot field `ms_website`.
 - Member posts are inserted with `post_status => 'pending'` (never published directly), content is converted from plain text to escaped paragraph blocks, and the admin is emailed. Allowed categories are all categories except the default (Uncategorized).
-- Replies are normal comments. Moderation relies on options: `comment_registration=1`, `comment_moderation=1`, `comment_previously_approved=0`, `users_can_register=1`, `default_role=subscriber`.
+- Replies are normal comments; `comment_form_defaults` is filtered for the form's wording, the "reviewed before they appear" note and the log in/join prompt. Moderation relies on options: `comment_registration=1`, `comment_moderation=1`, `comment_previously_approved=0`, `users_can_register=1`, `default_role=subscriber`.
 - `login_url` / `register_url` are filtered to the front-end pages **except in admin context**, so wp-admin keeps `wp-login.php`. Users without `edit_posts` get no admin bar and are redirected out of wp-admin.
 
 ### Hard-coded couplings

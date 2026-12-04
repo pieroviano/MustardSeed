@@ -77,3 +77,34 @@ Text Domain: mustard-seed
 .ms-status { font-size: var(--wp--preset--font-size--small); padding: .1em .6em; border-radius: 999px; margin-left: .4em; }
 .ms-status--pending { background: var(--wp--preset--color--accent-5); }
 .ms-status--publish { background: var(--wp--preset--color--accent-2); }
+
+/* Single post: replies */
+.ms-jump { margin-left: 1em !important; }
+.ms-jump a { font-weight: 700; text-decoration: none; }
+.ms-replies {
+	margin-top: var(--wp--preset--spacing--60);
+	padding: var(--wp--preset--spacing--50);
+	background: var(--wp--preset--color--accent-5);
+	border-radius: 18px;
+	scroll-margin-top: 2rem;
+}
+.ms-replies h2 { margin-top: 0; }
+.ms-reply {
+	background: var(--wp--preset--color--base);
+	border-radius: 12px;
+	padding: var(--wp--preset--spacing--30);
+	margin-bottom: var(--wp--preset--spacing--30);
+}
+.ms-reply .avatar { border-radius: 50%; }
+#respond { scroll-margin-top: 2rem; }
+.ms-replies .comment-form textarea {
+	width: 100%;
+	box-sizing: border-box;
+	border: 1px solid var(--wp--preset--color--accent-4);
+	border-radius: 10px;
+	padding: .7em .85em;
+	background: var(--wp--preset--color--base);
+	font: inherit;
+}
+.ms-replies .comment-form textarea:focus { outline: 3px solid var(--wp--preset--color--accent-1); }
+.ms-reply-note { font-size: var(--wp--preset--font-size--small); color: var(--wp--preset--color--accent-4); }

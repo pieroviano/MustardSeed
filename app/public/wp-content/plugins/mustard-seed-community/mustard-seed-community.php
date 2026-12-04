@@ -30,6 +30,8 @@ final class Mustard_Seed_Community {
 		add_filter( 'login_url', array( __CLASS__, 'filter_login_url' ), 10, 2 );
 		add_filter( 'register_url', array( __CLASS__, 'filter_register_url' ) );
 
+		add_filter( 'comment_form_defaults', array( __CLASS__, 'filter_comment_form' ) );
+
 		// Members (no edit_posts capability) stay on the public site.
 		add_filter( 'show_admin_bar', array( __CLASS__, 'filter_admin_bar' ) );
 		add_action( 'admin_init', array( __CLASS__, 'block_admin_for_members' ) );
@@ -59,6 +61,19 @@ final class Mustard_Seed_Community {
 	public static function filter_register_url( $url ) {
 		$front = self::page_url( self::PAGE_REGISTER );
 		return $front ? $front : $url;
+	}
+
+	public static function filter_comment_form( $defaults ) {
+		$defaults['title_reply']          = __( 'Leave a reply', 'mustard-seed-community' );
+		$defaults['label_submit']         = __( 'Send reply', 'mustard-seed-community' );
+		$defaults['comment_notes_after']  = '<p class="ms-reply-note">' . esc_html__( 'Replies are reviewed before they appear, to keep Mustard Seed a safe and kind place. Please don’t share personal details.', 'mustard-seed-community' ) . '</p>';
+		$defaults['must_log_in']          = '<p class="must-log-in">' . sprintf(
+			/* translators: 1: login url, 2: register url */
+			__( 'Please <a href="%1$s">log in</a> or <a href="%2$s">join Mustard Seed</a> to leave a reply.', 'mustard-seed-community' ),
+			esc_url( wp_login_url( get_permalink() ) ),
+			esc_url( self::page_url( self::PAGE_REGISTER ) )
+		) . '</p>';
+		return $defaults;
 	}
 
 	public static function filter_admin_bar( $show ) {
