@@ -14,10 +14,10 @@
 
 /app/public/wp-content/*
 !/app/public/wp-content/themes/
-# To track a custom plugin, add:
-# !/app/public/wp-content/plugins/
-# /app/public/wp-content/plugins/*
-# !/app/public/wp-content/plugins/my-plugin/
+!/app/public/wp-content/plugins/
+
+/app/public/wp-content/plugins/*
+!/app/public/wp-content/plugins/mustard-seed-community/
 
 /app/public/wp-content/themes/*
 !/app/public/wp-content/themes/mustard-seed/

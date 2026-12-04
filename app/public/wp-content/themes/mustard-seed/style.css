@@ -40,3 +40,40 @@ Text Domain: mustard-seed
 .ms-footer { background: var(--wp--preset--color--contrast); color: var(--wp--preset--color--base); }
 .ms-footer a { color: var(--wp--preset--color--accent-1); }
 .ms-footer .ms-small { font-size: var(--wp--preset--font-size--small); opacity: .85; }
+
+/* Community: account links, forms, notices */
+.ms-account { display: flex; align-items: center; gap: .9rem; font-size: var(--wp--preset--font-size--small); }
+.ms-account a { text-decoration: none; font-weight: 600; }
+.ms-account .ms-join {
+	background: var(--wp--preset--color--accent-1);
+	color: var(--wp--preset--color--contrast);
+	padding: .45em 1.1em;
+	border-radius: 999px;
+}
+.ms-hello { color: var(--wp--preset--color--accent-4); }
+.ms-form { max-width: 560px; }
+.ms-form label { display: block; font-weight: 600; margin-bottom: .35em; }
+.ms-form .ms-check label { display: inline; font-weight: 400; }
+.ms-form input[type="text"], .ms-form input[type="email"], .ms-form input[type="password"],
+.ms-form select, .ms-form textarea {
+	width: 100%;
+	box-sizing: border-box;
+	padding: .7em .85em;
+	border: 1px solid var(--wp--preset--color--accent-4);
+	border-radius: 10px;
+	background: var(--wp--preset--color--base);
+	font: inherit;
+}
+.ms-form input:focus, .ms-form select:focus, .ms-form textarea:focus {
+	outline: 3px solid var(--wp--preset--color--accent-1);
+	outline-offset: 1px;
+}
+.ms-form small { display: block; margin-top: .3em; color: var(--wp--preset--color--accent-4); }
+.ms-hp { position: absolute !important; left: -9999px; }
+.ms-notice { padding: .85em 1.1em; border-radius: 10px; max-width: 560px; }
+.ms-notice--error { background: #FDE8E4; color: #7A1F12; }
+.ms-notice--success { background: var(--wp--preset--color--accent-2); color: var(--wp--preset--color--accent-3); }
+.ms-my-posts { padding-left: 1.1em; }
+.ms-status { font-size: var(--wp--preset--font-size--small); padding: .1em .6em; border-radius: 999px; margin-left: .4em; }
+.ms-status--pending { background: var(--wp--preset--color--accent-5); }
+.ms-status--publish { background: var(--wp--preset--color--accent-2); }
