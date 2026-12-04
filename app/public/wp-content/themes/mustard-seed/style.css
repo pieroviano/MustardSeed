@@ -1,0 +1,42 @@
+/*
+Theme Name: Mustard Seed
+Template: twentytwentyfive
+Description: Child theme for Mustard Seed, a Beta Club initiative promoting adolescent mental health, emotional wellbeing, kindness and hope.
+Version: 1.0.0
+Text Domain: mustard-seed
+*/
+
+.ms-hero {
+	background: radial-gradient(circle at 80% 20%, var(--wp--preset--color--accent-5) 0, transparent 55%), var(--wp--preset--color--accent-2);
+}
+.ms-seed { font-size: 3.5rem; line-height: 1; margin: 0; }
+.ms-eyebrow {
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	font-weight: 700;
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--accent-3);
+}
+.ms-card {
+	background: var(--wp--preset--color--base);
+	border: 1px solid var(--wp--preset--color--accent-6);
+	border-top: 4px solid var(--wp--preset--color--accent-1);
+	border-radius: 14px;
+	padding: var(--wp--preset--spacing--30);
+	transition: transform .15s ease, box-shadow .15s ease;
+}
+.ms-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(31, 46, 31, .08); }
+.ms-card h3 { margin-top: 0; font-size: var(--wp--preset--font-size--large); }
+.ms-card h3 a { text-decoration: none; }
+.ms-card p { margin-bottom: 0; color: var(--wp--preset--color--accent-4); }
+.ms-band { background: var(--wp--preset--color--accent-5); }
+.ms-support {
+	background: var(--wp--preset--color--accent-3);
+	color: var(--wp--preset--color--base);
+	border-radius: 18px;
+}
+.ms-support a { color: var(--wp--preset--color--base); }
+.ms-message p { font-family: var(--wp--preset--font-family--literata); font-size: var(--wp--preset--font-size--x-large); line-height: 1.4; }
+.ms-footer { background: var(--wp--preset--color--contrast); color: var(--wp--preset--color--base); }
+.ms-footer a { color: var(--wp--preset--color--accent-1); }
+.ms-footer .ms-small { font-size: var(--wp--preset--font-size--small); opacity: .85; }

@@ -1,0 +1,39 @@
+# Mustard Seed (Local by Flywheel site)
+# Allowlist approach: only custom code is tracked.
+# WordPress core, wp-config.php, uploads and third-party themes/plugins are ignored.
+# Posts, pages and settings live in the database and are not in this repo.
+
+# --- Local runtime files ---
+/logs/
+/app/sql/
+/app/.envrc
+
+# --- WordPress: ignore everything under public/ except our own code ---
+/app/public/*
+!/app/public/wp-content/
+
+/app/public/wp-content/*
+!/app/public/wp-content/themes/
+# To track a custom plugin, add:
+# !/app/public/wp-content/plugins/
+# /app/public/wp-content/plugins/*
+# !/app/public/wp-content/plugins/my-plugin/
+
+/app/public/wp-content/themes/*
+!/app/public/wp-content/themes/mustard-seed/
+
+# --- Secrets and dumps ---
+.env
+.env.*
+*.sql
+*.sql.gz
+
+# --- Logs, caches, OS and editor files ---
+*.log
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+node_modules/

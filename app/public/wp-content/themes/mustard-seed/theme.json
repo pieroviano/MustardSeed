@@ -1,0 +1,67 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/theme.json",
+	"version": 3,
+	"settings": {
+		"color": {
+			"palette": [
+				{ "color": "#FFFDF6", "name": "Base", "slug": "base" },
+				{ "color": "#1F2E1F", "name": "Contrast", "slug": "contrast" },
+				{ "color": "#E1AD01", "name": "Mustard", "slug": "accent-1" },
+				{ "color": "#E4EFDC", "name": "Sprout", "slug": "accent-2" },
+				{ "color": "#2F5D3A", "name": "Leaf", "slug": "accent-3" },
+				{ "color": "#56645A", "name": "Moss", "slug": "accent-4" },
+				{ "color": "#FBF0C9", "name": "Soft Mustard", "slug": "accent-5" },
+				{ "color": "color-mix(in srgb, currentColor 20%, transparent)", "name": "Accent 6", "slug": "accent-6" }
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"name": "Manrope",
+					"slug": "manrope",
+					"fontFamily": "Manrope, sans-serif",
+					"fontFace": [
+						{ "src": [ "file:./assets/fonts/manrope/Manrope-VariableFont_wght.woff2" ], "fontWeight": "200 800", "fontStyle": "normal", "fontFamily": "Manrope" }
+					]
+				},
+				{
+					"name": "Literata",
+					"slug": "literata",
+					"fontFamily": "Literata, serif",
+					"fontFace": [
+						{ "src": [ "file:./assets/fonts/literata/Literata72pt-Regular.woff2" ], "fontWeight": "400", "fontStyle": "normal", "fontFamily": "Literata" },
+						{ "src": [ "file:./assets/fonts/literata/Literata72pt-RegularItalic.woff2" ], "fontWeight": "400", "fontStyle": "italic", "fontFamily": "Literata" },
+						{ "src": [ "file:./assets/fonts/literata/Literata72pt-SemiBold.woff2" ], "fontWeight": "600", "fontStyle": "normal", "fontFamily": "Literata" },
+						{ "src": [ "file:./assets/fonts/literata/Literata72pt-Bold.woff2" ], "fontWeight": "700", "fontStyle": "normal", "fontFamily": "Literata" }
+					]
+				}
+			]
+		}
+	},
+	"styles": {
+		"typography": { "fontFamily": "var:preset|font-family|manrope" },
+		"elements": {
+			"heading": {
+				"typography": { "fontFamily": "var:preset|font-family|literata", "fontWeight": "600", "letterSpacing": "-0.01em" },
+				"color": { "text": "var:preset|color|accent-3" }
+			},
+			"link": {
+				"color": { "text": "var:preset|color|accent-3" },
+				":hover": { "color": { "text": "var:preset|color|contrast" } }
+			},
+			"button": {
+				"color": { "background": "var:preset|color|accent-3", "text": "var:preset|color|base" },
+				"border": { "radius": "999px" },
+				":hover": { "color": { "background": "var:preset|color|contrast", "text": "var:preset|color|base" } }
+			}
+		},
+		"blocks": {
+			"core/site-title": {
+				"typography": { "fontFamily": "var:preset|font-family|literata", "fontWeight": "700" }
+			},
+			"core/quote": {
+				"border": { "left": { "color": "var:preset|color|accent-1", "width": "4px" } }
+			}
+		}
+	}
+}
